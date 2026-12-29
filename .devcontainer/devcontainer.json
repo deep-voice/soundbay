@@ -1,3 +1,7 @@
+// Dev Container for soundbay.
+// Usage: install Docker + the VS Code "Dev Containers" extension, open the repo and run
+// "Dev Containers: Reopen in Container". The first build is slow; later rebuilds are cached.
+// The repo is bind-mounted at /workspace, so edits are shared with the host.
 {
     "name": "soundbay",
     "build": {
@@ -6,13 +10,18 @@
     },
     "workspaceFolder": "/workspace",
     "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind,consistency=cached",
+    // GPU access requires an NVIDIA GPU and the NVIDIA Container Toolkit on the host.
+    // On a machine without a GPU, remove this "runArgs" entry before building.
     "runArgs": [
         "--gpus",
         "all"
     ],
+    // Persist the pip cache across container rebuilds.
     "mounts": [
         "source=soundbay-pip-cache,target=/root/.cache/pip,type=volume"
     ],
+    // Install soundbay itself in editable mode (requirements are preinstalled in the image).
+    "postCreateCommand": "pip install -e .",
     "customizations": {
         "vscode": {
             "extensions": [

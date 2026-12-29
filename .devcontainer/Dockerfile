@@ -1,3 +1,5 @@
+# Image for the soundbay Dev Container (see devcontainer.json for usage).
+# Based on CUDA 12.1 / Ubuntu 20.04 with Python 3.8; the repo itself is mounted at /workspace at runtime.
 FROM nvidia/cuda:12.1.1-base-ubuntu20.04
 
 # System packages (mirrors the project Dockerfile + dev tools)

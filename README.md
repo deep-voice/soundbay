@@ -29,22 +29,8 @@ sudo apt install sox
 ``` 
 
 ### Development container (optional)
-The repository includes a [Dev Container](https://containers.dev/) configuration under `.devcontainer/`, giving you a ready-to-use environment with CUDA 12.1, Python 3.8, sox, PyTorch and all project requirements preinstalled.
-
-Prerequisites:
-- [Docker](https://docs.docker.com/get-docker/)
-- [VS Code](https://code.visualstudio.com/) with the [Dev Containers](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers) extension (or any other Dev Container compatible tool, e.g. the [devcontainer CLI](https://github.com/devcontainers/cli))
-- For GPU support: an NVIDIA GPU with the [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html) installed
-
-Usage:
-1. Open the cloned `soundbay` folder in VS Code.
-2. Run **Dev Containers: Reopen in Container** from the command palette (`Ctrl/Cmd+Shift+P`). The first build takes a while; later rebuilds are cached.
-3. The repository is mounted at `/workspace` inside the container, so edits are reflected on your host. To install soundbay itself in editable mode, run once inside the container:
-```sh
-pip install -e .
-```
-
-Note: the container is started with `--gpus all`. On a machine without an NVIDIA GPU, remove the `runArgs` entry from `.devcontainer/devcontainer.json` before building.
+A ready-to-use [Dev Container](https://containers.dev/) (CUDA, Python 3.8, sox, PyTorch and all requirements) is provided in `.devcontainer/`.
+With Docker and the VS Code [Dev Containers](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers) extension installed, open the repo and run **Dev Containers: Reopen in Container**. See the comments in `.devcontainer/devcontainer.json` for GPU/CPU setup.
 
 ## Usage
 
