@@ -28,6 +28,10 @@ sudo apt update
 sudo apt install sox
 ``` 
 
+### Development container (optional)
+A ready-to-use [Dev Container](https://containers.dev/) (CUDA, Python 3.8, sox, PyTorch and all requirements) is provided in `.devcontainer/`.
+With Docker and the VS Code [Dev Containers](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers) extension installed, open the repo and run **Dev Containers: Reopen in Container**. See the comments in `.devcontainer/devcontainer.json` for GPU/CPU setup.
+
 ## Usage
 
 ### Experiment management philosophy 
